@@ -117,7 +117,7 @@ export default function Dashboard() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis dataKey="date" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval={Math.floor(range / 6)} />
               <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(v: number) => [`$${v.toLocaleString()}`, "Valeur"]} />
+              <Tooltip formatter={(v) => [`$${Number(v).toLocaleString()}`, "Valeur"]} />
               <Area type="monotone" dataKey="value" stroke="#6366f1" strokeWidth={2} fill="url(#grad)" />
             </AreaChart>
           </ResponsiveContainer>
@@ -132,7 +132,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
                 <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
-                <Tooltip formatter={(v: number) => [`$${v}`, "P&L"]} />
+                <Tooltip formatter={(v) => [`$${Number(v)}`, "P&L"]} />
                 <Bar dataKey="pnl" radius={[4, 4, 0, 0]} fill="#10b981" />
               </BarChart>
             </ResponsiveContainer>
